@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, LazyMotion, domMax } from "framer-motion";
+import { AnimatePresence, LazyMotion, MotionConfig, domMax } from "framer-motion";
 import { DesktopProvider } from "@/context/DesktopContext";
 import dynamic from "next/dynamic";
 import MenuBar from "@/components/MenuBar";
@@ -89,10 +89,12 @@ export default function Home() {
   }
 
   return (
-    <DesktopProvider>
-      <LazyMotion features={domMax}>
-        <DesktopInner onResumeDownload={handleResumeDownload} />
-      </LazyMotion>
-    </DesktopProvider>
+    <MotionConfig reducedMotion="user">
+      <DesktopProvider>
+        <LazyMotion features={domMax}>
+          <DesktopInner onResumeDownload={handleResumeDownload} />
+        </LazyMotion>
+      </DesktopProvider>
+    </MotionConfig>
   );
 }

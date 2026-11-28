@@ -4,52 +4,49 @@ import { useState } from "react";
 import { m } from "framer-motion";
 import { useDesktop } from "@/context/DesktopContext";
 import { DEFAULT_DOCK_ITEMS } from "@/data/dockItems";
-import Image from "next/image";
+import MacOSIcon from "./MacOSIcon";
 
 interface DockProps {
   onResumeDownload: () => void;
 }
 
-/** Renders the icon for a dock item */
-function DockIcon({ item }: { item: typeof DEFAULT_DOCK_ITEMS[0] }) {
-  if (item.type === "image") {
-    return (
-      <div className="w-12 h-12 relative pointer-events-none">
-        <Image src={item.src!} alt={item.alt!} fill className="object-contain" />
-      </div>
-    );
-  }
-  return <span className="text-3xl pointer-events-none">{item.emoji}</span>;
+function DockIcon({ item }: { item: (typeof DEFAULT_DOCK_ITEMS)[0] }) {
+  return (
+    <div className="pointer-events-none flex items-center justify-center">
+      <MacOSIcon id={item.id} size={46} />
+    </div>
+  );
 }
 
 export default function Dock({ onResumeDownload }: DockProps) {
   const {
-    openWindows, activeWindow, minimizedWindows,
-    openWindow, minimizeWindow, trashedDockItems, trashDockItem,
+    openWindows,
+    activeWindow,
+    minimizedWindows,
+    openWindow,
+    minimizeWindow,
+    trashedDockItems,
+    trashDockItem,
     openWindow: openTrash,
   } = useDesktop();
 
-  const [draggingId, setDraggingId]       = useState<string | null>(null);
-  const [overTrash, setOverTrash]         = useState(false);
+  const [draggingId, setDraggingId] = useState<string | null>(null);
+  const [overTrash, setOverTrash] = useState(false);
 
-  // Filter out trashed items
   const visibleItems = DEFAULT_DOCK_ITEMS.filter(
     (item) => !trashedDockItems.includes(item.id)
   );
 
   const hasTrash = trashedDockItems.length > 0;
 
-  // ── Dock click: toggle minimize if already active, else open/restore ─────────
   const handleDockClick = (itemId: string) => {
-    const isOpen      = openWindows.includes(itemId);
+    const isOpen = openWindows.includes(itemId);
     const isMinimized = minimizedWindows.includes(itemId);
-    const isActive    = activeWindow === itemId;
+    const isActive = activeWindow === itemId;
 
     if (isOpen && isActive && !isMinimized) {
-      // Already focused → minimize
       minimizeWindow(itemId);
     } else {
-      // Closed, minimized, or just not active → open/restore & focus
       openWindow(itemId);
     }
   };
@@ -82,29 +79,28 @@ export default function Dock({ onResumeDownload }: DockProps) {
   };
 
   return (
-    <div className="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 max-w-[calc(100vw-2rem)]">
+    <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 max-w-[calc(100vw-1.5rem)]">
+      {/* Extra top padding prevents tooltips from being clipped on horizontal scroll */}
       <div
-        className="overflow-x-auto"
+        className="overflow-x-auto pt-12 pb-1 px-2"
         style={{ scrollbarWidth: "none", msOverflowStyle: "none" } as React.CSSProperties}
       >
-        <div 
-          className="px-4 py-3 rounded-[24px] flex items-end gap-3 shadow-[0_20px_50px_rgba(0,0,0,0.3)] w-max relative"
-          style={{ 
-            background: "rgba(220, 220, 225, 0.25)", 
-            backdropFilter: "blur(45px) saturate(200%)", 
-            border: "1px solid rgba(255, 255, 255, 0.2)",
-            boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.1), 0 8px 32px 0 rgba(0, 0, 0, 0.3)"
+        <div
+          className="px-3 py-2.5 rounded-[22px] flex items-end gap-1.5 w-max relative"
+          style={{
+            background: "rgba(22, 22, 28, 0.62)",
+            backdropFilter: "blur(36px) saturate(190%)",
+            border: "1px solid rgba(255, 255, 255, 0.14)",
+            boxShadow:
+              "inset 0 1px 0 rgba(255,255,255,0.14), 0 18px 44px rgba(0, 0, 0, 0.52)",
           }}
         >
-          {/* Inner glass highlight */}
-          <div className="absolute inset-0 rounded-[24px] pointer-events-none" style={{ background: "linear-gradient(135deg, rgba(255,255,255,0.15) 0%, transparent 50%)" }} />
-
-          {/* ── Dock items ── */}
+          {/* Dock items */}
           {visibleItems.map((item) => {
-            const isOpen      = openWindows.includes(item.id);
-            const isActive    = activeWindow === item.id;
+            const isOpen = openWindows.includes(item.id);
+            const isActive = activeWindow === item.id;
             const isMinimized = minimizedWindows.includes(item.id);
-            const isDragging  = draggingId === item.id;
+            const isDragging = draggingId === item.id;
 
             return (
               <div
@@ -112,117 +108,115 @@ export default function Dock({ onResumeDownload }: DockProps) {
                 draggable
                 onDragStart={(e) => handleDragStart(e, item.id)}
                 onDragEnd={handleDragEnd}
-                className={`relative group flex flex-col items-center shrink-0 min-w-[64px] ${
+                className={`relative group flex flex-col items-center shrink-0 w-[56px] ${
                   isDragging ? "opacity-30" : "opacity-100"
                 }`}
               >
                 {/* Tooltip Label */}
-                <div className="absolute -top-12 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-all duration-200 pointer-events-none z-[100]">
-                  <div className="bg-[#1a1a1a]/80 backdrop-blur-md border border-white/10 px-3 py-1.5 rounded-lg shadow-xl whitespace-nowrap">
-                    <span className="text-white text-[12px] font-bold">{item.label}</span>
+                <div className="absolute -top-11 left-1/2 -translate-x-1/2 opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-150 ease-out pointer-events-none z-[100]">
+                  <div className="bg-[#18181f]/95 backdrop-blur-md border border-white/15 px-2.5 py-1 rounded-lg shadow-xl whitespace-nowrap">
+                    <span className="text-white text-[11.5px] font-medium">{item.label}</span>
                   </div>
-                  {/* Tooltip arrow */}
-                  <div className="w-2 h-2 bg-[#1a1a1a]/80 border-r border-b border-white/10 rotate-45 absolute -bottom-1 left-1/2 -translate-x-1/2" />
                 </div>
 
                 <m.button
+                  type="button"
+                  aria-label={item.label}
                   onClick={() => handleDockClick(item.id)}
-                  whileHover={{ scale: 1.15, y: -4 }}
-                  whileTap={{ scale: 0.95 }}
-                  className="w-14 h-14 rounded-[14px] flex items-center justify-center shadow-lg bg-transparent cursor-grab active:cursor-grabbing"
+                  whileHover={{ scale: 1.18, y: -6 }}
+                  whileTap={{ scale: 0.94 }}
+                  transition={{ type: "spring", stiffness: 460, damping: 28 }}
+                  className="w-12 h-12 rounded-[13px] flex items-center justify-center bg-transparent cursor-grab active:cursor-grabbing focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/60"
                 >
-                  <div className="w-12 h-12 relative pointer-events-none">
-                    <DockIcon item={item} />
-                  </div>
+                  <DockIcon item={item} />
                 </m.button>
 
-                {/* Active dot */}
-                <div className={`h-1.5 w-1.5 rounded-full mt-1 ${
-                  isOpen
-                    ? isActive && !isMinimized ? "bg-white shadow-[0_0_8px_white]" : "bg-white/40"
-                    : "opacity-0"
-                }`} />
+                {/* Active indicator dot */}
+                <div
+                  className={`h-1 w-1 rounded-full mt-1 transition-all duration-200 ${
+                    isOpen
+                      ? isActive && !isMinimized
+                        ? "bg-white shadow-[0_0_6px_rgba(255,255,255,0.9)] w-2"
+                        : "bg-white/45"
+                      : "opacity-0"
+                  }`}
+                />
               </div>
             );
           })}
 
           {/* Separator */}
-          <div className="w-[1px] h-10 bg-white/20 mx-1 self-center shrink-0" />
+          <div className="w-[1px] h-9 bg-white/15 mx-1.5 self-center shrink-0" />
 
           {/* Resume */}
-          <div className="relative group flex flex-col items-center shrink-0 min-w-[64px]">
-            {/* Tooltip Label */}
-            <div className="absolute -top-12 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-all duration-200 pointer-events-none z-[100]">
-              <div className="bg-[#1a1a1a]/80 backdrop-blur-md border border-white/10 px-3 py-1.5 rounded-lg shadow-xl whitespace-nowrap">
-                <span className="text-white text-[12px] font-bold">Resume</span>
+          <div className="relative group flex flex-col items-center shrink-0 w-[56px]">
+            <div className="absolute -top-11 left-1/2 -translate-x-1/2 opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-150 ease-out pointer-events-none z-[100]">
+              <div className="bg-[#18181f]/95 backdrop-blur-md border border-white/15 px-2.5 py-1 rounded-lg shadow-xl whitespace-nowrap">
+                <span className="text-white text-[11.5px] font-medium">Download Resume</span>
               </div>
-              <div className="w-2 h-2 bg-[#1a1a1a]/80 border-r border-b border-white/10 rotate-45 absolute -bottom-1 left-1/2 -translate-x-1/2" />
             </div>
 
             <m.button
+              type="button"
+              aria-label="Download Resume"
               onClick={onResumeDownload}
-              whileHover={{ scale: 1.15, y: -4 }}
-              whileTap={{ scale: 0.95 }}
-              className="w-14 h-14 rounded-[14px] bg-transparent flex items-center justify-center shadow-lg"
+              whileHover={{ scale: 1.18, y: -6 }}
+              whileTap={{ scale: 0.94 }}
+              transition={{ type: "spring", stiffness: 460, damping: 28 }}
+              className="w-12 h-12 rounded-[13px] flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/60"
             >
-              <span className="text-3xl">📄</span>
+              <MacOSIcon id="resume" size={46} />
             </m.button>
-            <div className="h-1.5 w-1.5 rounded-full mt-1 opacity-0" />
+            <div className="h-1 w-1 rounded-full mt-1 opacity-0" />
           </div>
 
           {/* Trash separator */}
-          <div className="w-[1px] h-10 bg-white/20 mx-1 self-center shrink-0" />
+          <div className="w-[1px] h-9 bg-white/15 mx-1.5 self-center shrink-0" />
 
-          {/* ── Trash drop target ── */}
+          {/* Trash drop target */}
           <div
             onDragOver={handleTrashDragOver}
             onDragLeave={handleTrashDragLeave}
             onDrop={handleTrashDrop}
-            className="relative group flex flex-col items-center shrink-0 min-w-[64px]"
+            className="relative group flex flex-col items-center shrink-0 w-[56px]"
           >
-            {/* Tooltip Label */}
-            <div className="absolute -top-12 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-all duration-200 pointer-events-none z-[100]">
-              <div className="bg-[#1a1a1a]/80 backdrop-blur-md border border-white/10 px-3 py-1.5 rounded-lg shadow-xl whitespace-nowrap">
-                <span className="text-white text-[12px] font-bold">{overTrash ? "Delete" : "Trash"}</span>
+            <div className="absolute -top-11 left-1/2 -translate-x-1/2 opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-150 ease-out pointer-events-none z-[100]">
+              <div className="bg-[#18181f]/95 backdrop-blur-md border border-white/15 px-2.5 py-1 rounded-lg shadow-xl whitespace-nowrap">
+                <span className="text-white text-[11.5px] font-medium">
+                  {overTrash ? "Move to Trash" : "Trash"}
+                </span>
               </div>
-              <div className="w-2 h-2 bg-[#1a1a1a]/80 border-r border-b border-white/10 rotate-45 absolute -bottom-1 left-1/2 -translate-x-1/2" />
             </div>
 
-            {/* Drop zone glow ring */}
             <m.button
+              type="button"
+              aria-label="Trash"
               onClick={() => openTrash("trash")}
-              whileHover={{ scale: 1.15, y: -4 }}
-              whileTap={{ scale: 0.95 }}
-              animate={overTrash ? { scale: 1.3, y: -8 } : {}}
-              transition={{ type: "spring", stiffness: 400, damping: 20 }}
-              className={`w-14 h-14 rounded-[14px] flex items-center justify-center shadow-lg bg-transparent relative
-                ${overTrash ? "ring-2 ring-red-400/60 ring-offset-2 ring-offset-transparent" : ""}
-              `}
+              whileHover={{ scale: 1.18, y: -6 }}
+              whileTap={{ scale: 0.94 }}
+              animate={overTrash ? { scale: 1.28, y: -8 } : {}}
+              transition={{ type: "spring", stiffness: 440, damping: 24 }}
+              className={`w-12 h-12 rounded-[13px] flex items-center justify-center bg-transparent relative focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 ${
+                overTrash ? "ring-2 ring-red-400/70" : ""
+              }`}
             >
-              <div className="w-12 h-12 relative pointer-events-none">
-                <Image
-                  src={hasTrash ? "/trash-full.png" : "/trash-empty.png"}
-                  alt="Trash"
-                  fill
-                  className="object-contain transition-all duration-200"
-                />
+              <div className="pointer-events-none flex items-center justify-center">
+                <MacOSIcon id={hasTrash ? "trash-full" : "trash-empty"} size={46} />
               </div>
               {overTrash && (
-                <div className="absolute inset-0 rounded-[14px] bg-red-500/20 animate-pulse" />
+                <div className="absolute inset-0 rounded-[13px] bg-red-500/20 animate-pulse" />
               )}
             </m.button>
-            <div className="h-1.5 w-1.5 rounded-full mt-1 opacity-0" />
+            <div className="h-1 w-1 rounded-full mt-1 opacity-0" />
           </div>
-
         </div>
       </div>
 
-      {/* Drag hint — shows when actively dragging */}
       {draggingId && (
         <m.div
-          initial={{ opacity: 0, y: 6 }}
+          initial={{ opacity: 0, y: 4 }}
           animate={{ opacity: 1, y: 0 }}
-          className="absolute -bottom-7 left-1/2 -translate-x-1/2 whitespace-nowrap font-mono text-[10px] text-white/40"
+          className="absolute -bottom-5 left-1/2 -translate-x-1/2 whitespace-nowrap font-mono text-[10px] text-white/55"
         >
           Drag to Trash to remove →
         </m.div>

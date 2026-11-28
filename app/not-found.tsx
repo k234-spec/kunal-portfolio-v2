@@ -1,13 +1,15 @@
 "use client";
 
 import Link from "next/link";
+import { LazyMotion, domMax } from "framer-motion";
 import Window from "@/components/Window";
 import { DesktopProvider } from "@/context/DesktopContext";
 
 export default function NotFound() {
   return (
     <DesktopProvider>
-      <div className="w-screen h-screen bg-[#0a0a0a] flex items-center justify-center">
+      <LazyMotion features={domMax}>
+        <div className="w-screen h-screen bg-[#0a0a0a] flex items-center justify-center">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(232,255,71,0.04)_0%,transparent_60%)]" />
         <Window
           id="404"
@@ -34,6 +36,7 @@ export default function NotFound() {
           </div>
         </Window>
       </div>
+      </LazyMotion>
     </DesktopProvider>
   );
 }

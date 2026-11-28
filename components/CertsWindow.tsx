@@ -2,6 +2,7 @@
 
 import { ExternalLink, Download, Folder } from "lucide-react";
 import Window from "./Window";
+import MacOSIcon from "./MacOSIcon";
 import { useDesktop } from "@/context/DesktopContext";
 import Image from "next/image";
 
@@ -45,11 +46,7 @@ export default function CertsWindow() {
     <Window
       id={id}
       title="Certifications"
-      icon={
-        <div className="w-4 h-4 relative">
-          <Image src="/folder-icon.png" alt="Certs" fill className="object-contain" />
-        </div>
-      }
+      icon={<MacOSIcon id="certs" size={16} />}
       defaultPosition={{ x: 300, y: 180 }}
       defaultSize={{ width: 720, height: 520 }}
       onClose={() => closeWindow(id)}

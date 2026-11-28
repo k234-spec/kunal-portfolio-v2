@@ -1,6 +1,7 @@
 "use client";
 
 import Window from "./Window";
+import MacOSIcon from "./MacOSIcon";
 import { useDesktop } from "@/context/DesktopContext";
 import Image from "next/image";
 import { useState } from "react";
@@ -65,7 +66,7 @@ export default function ContactWindow() {
     <Window
       id={id}
       title="Contact Me"
-      icon="✉️"
+      icon={<MacOSIcon id="contact" size={16} />}
       defaultPosition={{ x: 350, y: 100 }}
       defaultSize={{ width: 600, height: 420 }}
       onClose={() => closeWindow(id)}

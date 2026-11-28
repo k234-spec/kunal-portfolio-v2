@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import Image from "next/image";
 import { m, AnimatePresence } from "framer-motion";
 import Window from "./Window";
+import MacOSIcon from "./MacOSIcon";
 import { useDesktop } from "@/context/DesktopContext";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
 
@@ -31,25 +32,19 @@ export default function PhotosWindow() {
   const id = "photos";
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
-  if (!openWindows.includes(id)) return null;
-
   const nextPhoto = () => {
-    if (lightboxIndex !== null) {
-      setLightboxIndex((lightboxIndex + 1) % photos.length);
-    }
+    setLightboxIndex((prev) => (prev !== null ? (prev + 1) % photos.length : null));
   };
 
   const prevPhoto = () => {
-    if (lightboxIndex !== null) {
-      setLightboxIndex((lightboxIndex - 1 + photos.length) % photos.length);
-    }
+    setLightboxIndex((prev) => (prev !== null ? (prev - 1 + photos.length) % photos.length : null));
   };
 
   // Keyboard navigation
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (lightboxIndex === null) return;
-      
+
       if (e.key === "ArrowRight") nextPhoto();
       if (e.key === "ArrowLeft") prevPhoto();
       if (e.key === "Escape") setLightboxIndex(null);
@@ -59,15 +54,13 @@ export default function PhotosWindow() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [lightboxIndex]);
 
+  if (!openWindows.includes(id)) return null;
+
   return (
     <Window
       id={id}
       title="Photo Gallery"
-      icon={
-        <div className="w-4 h-4 relative">
-          <Image src="/photos.png" alt="Photos" fill className="object-contain" />
-        </div>
-      }
+      icon={<MacOSIcon id="photos" size={16} />}
       defaultPosition={{ x: 120, y: 80 }}
       defaultSize={{ width: 800, height: 500 }}
       onClose={() => closeWindow(id)}

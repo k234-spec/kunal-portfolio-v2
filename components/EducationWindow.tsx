@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import { m } from "framer-motion";
 import Window from "./Window";
+import MacOSIcon from "./MacOSIcon";
 import { useDesktop } from "@/context/DesktopContext";
 import { GraduationCap, BookOpen, MapPin, Calendar } from "lucide-react";
 
@@ -64,11 +64,7 @@ export default function EducationWindow() {
     <Window
       id={id}
       title="Education.app"
-      icon={
-        <div className="w-4 h-4 relative">
-          <Image src="/education.png" alt="Education" fill className="object-contain" />
-        </div>
-      }
+      icon={<MacOSIcon id="education" size={16} />}
       defaultPosition={{ x: 160, y: 80 }}
       defaultSize={{ width: 680, height: 520 }}
       onClose={() => closeWindow(id)}

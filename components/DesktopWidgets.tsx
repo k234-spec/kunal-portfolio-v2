@@ -3,10 +3,10 @@
 import { useState, useEffect } from "react";
 
 const CITIES = [
-  { name: "New Delhi", tz: "Asia/Kolkata", offset: "+5:30" },
-  { name: "New York", tz: "America/New_York", offset: "" },
-  { name: "London", tz: "Europe/London", offset: "" },
-  { name: "Tokyo", tz: "Asia/Tokyo", offset: "" },
+  { name: "New Delhi", tz: "Asia/Kolkata" },
+  { name: "New York", tz: "America/New_York" },
+  { name: "London", tz: "Europe/London" },
+  { name: "Tokyo", tz: "Asia/Tokyo" },
 ];
 
 function getTimeInZone(tz: string) {
@@ -36,13 +36,15 @@ export default function DesktopWidgets() {
     return () => clearInterval(t);
   }, []);
 
-  // Calendar data
   const year = now.getFullYear();
   const month = now.getMonth();
   const date = now.getDate();
 
-  const monthNames = ["January","February","March","April","May","June","July","August","September","October","November","December"];
-  const dayNames = ["Su","Mo","Tu","We","Th","Fr","Sa"];
+  const monthNames = [
+    "January", "February", "March", "April", "May", "June",
+    "July", "August", "September", "October", "November", "December",
+  ];
+  const dayNames = ["S", "M", "T", "W", "T", "F", "S"];
 
   const firstDay = new Date(year, month, 1).getDay();
   const daysInMonth = new Date(year, month + 1, 0).getDate();
@@ -52,31 +54,40 @@ export default function DesktopWidgets() {
   while (cells.length % 7 !== 0) cells.push(null);
 
   return (
-    <div className="absolute left-4 top-[44px] flex flex-col gap-3 pointer-events-auto z-10" style={{ width: 200 }}>
-      
+    <aside
+      aria-label="Desktop widgets"
+      className="fixed right-5 top-[46px] hidden lg:flex flex-col gap-3 pointer-events-auto z-10 w-[212px]"
+    >
       {/* Calendar Widget */}
       <div
-        className="rounded-2xl overflow-hidden shadow-2xl select-none"
-        style={{ background: "rgba(30,30,40,0.72)", backdropFilter: "blur(28px)", border: "1px solid rgba(255,255,255,0.10)" }}
+        className="rounded-2xl overflow-hidden shadow-[0_18px_40px_rgba(0,0,0,0.45)] select-none"
+        style={{
+          background: "rgba(22, 22, 28, 0.68)",
+          backdropFilter: "blur(32px) saturate(180%)",
+          border: "1px solid rgba(255,255,255,0.12)",
+        }}
       >
-        {/* Month header */}
-        <div
-          className="flex items-center justify-between px-4 py-2"
-          style={{ background: "rgba(220,40,40,0.85)" }}
-        >
-          <span className="text-white font-semibold text-[13px] tracking-wide">
-            {monthNames[month].toUpperCase()}
+        <div className="flex items-center justify-between px-4 pt-3 pb-2 border-b border-white/[0.06]">
+          <span className="text-[#ff5f57] font-semibold text-[11px] uppercase tracking-wider">
+            {monthNames[month]}
           </span>
-          <span className="text-white/80 text-[12px] font-medium">{year}</span>
+          <span className="text-white/45 text-[11px] font-mono tabular-nums">{year}</span>
         </div>
-        {/* Day headers */}
-        <div className="grid grid-cols-7 px-2 pt-2 pb-1">
+
+        <div className="grid grid-cols-7 px-2.5 pt-2.5 pb-1">
           {dayNames.map((d, i) => (
-            <div key={d} className={`text-center text-[10px] font-medium pb-1 ${i === 0 || i === 6 ? "text-white/40" : "text-white/50"}`}>{d}</div>
+            <div
+              key={`${d}-${i}`}
+              className={`text-center text-[10px] font-medium pb-1 ${
+                i === 0 || i === 6 ? "text-white/30" : "text-white/50"
+              }`}
+            >
+              {d}
+            </div>
           ))}
         </div>
-        {/* Date grid */}
-        <div className="grid grid-cols-7 px-2 pb-3 gap-y-0.5">
+
+        <div className="grid grid-cols-7 px-2.5 pb-3 gap-y-0.5">
           {cells.map((d, i) => {
             const isToday = d === date;
             const colIdx = i % 7;
@@ -84,9 +95,13 @@ export default function DesktopWidgets() {
             return (
               <div
                 key={i}
-                className={`h-6 flex items-center justify-center rounded-full text-[11px] font-medium transition-all
-                  ${isToday ? "bg-white text-[#1a1a1a] font-bold" : isWeekend ? "text-white/35" : "text-white/75"}
-                `}
+                className={`h-6 w-6 mx-auto flex items-center justify-center rounded-full text-[11px] font-medium tabular-nums ${
+                  isToday
+                    ? "bg-accent text-[#0a0a0c] font-bold shadow-[0_0_10px_rgba(232,255,71,0.35)]"
+                    : isWeekend
+                    ? "text-white/35"
+                    : "text-white/80"
+                }`}
               >
                 {d || ""}
               </div>
@@ -97,24 +112,34 @@ export default function DesktopWidgets() {
 
       {/* World Clock Widget */}
       <div
-        className="rounded-2xl overflow-hidden shadow-2xl select-none px-4 py-3"
-        style={{ background: "rgba(30,30,40,0.72)", backdropFilter: "blur(28px)", border: "1px solid rgba(255,255,255,0.10)" }}
+        className="rounded-2xl overflow-hidden shadow-[0_18px_40px_rgba(0,0,0,0.45)] select-none px-4 py-3.5"
+        style={{
+          background: "rgba(22, 22, 28, 0.68)",
+          backdropFilter: "blur(32px) saturate(180%)",
+          border: "1px solid rgba(255,255,255,0.12)",
+        }}
       >
-        <p className="text-white/50 text-[10px] font-semibold uppercase tracking-widest mb-3">World Clock</p>
+        <p className="text-white/45 text-[10px] font-semibold uppercase tracking-widest mb-3">
+          World Clock
+        </p>
         <div className="grid grid-cols-2 gap-x-4 gap-y-3">
           {CITIES.map((city) => {
             const time = getTimeInZone(city.tz);
             const label = getDayLabel(city.tz);
             return (
               <div key={city.name} className="flex flex-col">
-                <span className="text-white/50 text-[10px] font-medium truncate">{city.name}</span>
-                <span className="text-white font-semibold text-[15px] leading-tight tabular-nums">{time}</span>
-                <span className="text-white/35 text-[9px]">{label}</span>
+                <span className="text-white/55 text-[10.5px] font-medium truncate">
+                  {city.name}
+                </span>
+                <span className="text-white font-semibold text-[15px] leading-tight tabular-nums mt-0.5">
+                  {time}
+                </span>
+                <span className="text-white/35 text-[9.5px]">{label}</span>
               </div>
             );
           })}
         </div>
       </div>
-    </div>
+    </aside>
   );
 }

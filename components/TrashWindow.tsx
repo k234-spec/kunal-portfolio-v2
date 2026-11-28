@@ -1,21 +1,18 @@
 "use client";
 
-import Image from "next/image";
 import { m, AnimatePresence } from "framer-motion";
 import Window from "./Window";
+import MacOSIcon from "./MacOSIcon";
 import { useDesktop } from "@/context/DesktopContext";
 import { DEFAULT_DOCK_ITEMS } from "@/data/dockItems";
 import { Trash2, MousePointerClick } from "lucide-react";
 
 function ItemIcon({ item }: { item: typeof DEFAULT_DOCK_ITEMS[0] }) {
-  if (item.type === "image") {
-    return (
-      <div className="w-12 h-12 relative">
-        <Image src={item.src!} alt={item.alt!} fill className="object-contain grayscale opacity-50" />
-      </div>
-    );
-  }
-  return <span className="text-3xl grayscale opacity-50">{item.emoji}</span>;
+  return (
+    <div className="grayscale opacity-60">
+      <MacOSIcon id={item.id} size={46} />
+    </div>
+  );
 }
 
 export default function TrashWindow() {
@@ -36,16 +33,7 @@ export default function TrashWindow() {
     <Window
       id={id}
       title="Trash"
-      icon={
-        <div className="w-4 h-4 relative">
-          <Image
-            src={trashedItems.length > 0 ? "/trash-full.png" : "/trash-empty.png"}
-            alt="Trash"
-            fill
-            className="object-contain"
-          />
-        </div>
-      }
+      icon={<MacOSIcon id={trashedItems.length > 0 ? "trash-full" : "trash-empty"} size={16} />}
       defaultPosition={{ x: 200, y: 120 }}
       defaultSize={{ width: 560, height: 420 }}
       onClose={() => closeWindow(id)}
@@ -78,8 +66,8 @@ export default function TrashWindow() {
         {/* Content */}
         {trashedItems.length === 0 ? (
           <div className="flex-1 flex flex-col items-center justify-center gap-4 text-center">
-            <div className="w-20 h-20 relative opacity-25">
-              <Image src="/trash-empty.png" alt="Trash empty" fill className="object-contain" />
+            <div className="opacity-35">
+              <MacOSIcon id="trash-empty" size={64} />
             </div>
             <p className="font-mono text-[12px] text-[#444]">Trash is Empty</p>
             <p className="font-sans text-[13px] text-[#333] max-w-[240px] leading-relaxed">

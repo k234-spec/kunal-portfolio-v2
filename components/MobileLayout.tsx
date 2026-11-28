@@ -126,7 +126,7 @@ export default function MobileLayout() {
       <section id="skills" className="px-6 py-20 bg-surface">
         <h3 className="font-mono text-[11px] text-accent tracking-[4px] uppercase mb-10">{"// SKILLS & EXPERTISE"}</h3>
         <div className="flex flex-col gap-12">
-          {groupedSkills.map((category, index) => (
+          {groupedSkills.map((category) => (
             <div key={category.name} className="flex flex-col">
               <div className="flex items-center gap-3 mb-6">
                 <span className="font-mono text-[10px] text-accent tracking-[2px] uppercase bg-accent/10 px-2 py-1 rounded">
@@ -136,7 +136,7 @@ export default function MobileLayout() {
               </div>
               <div className="grid grid-cols-1 gap-4">
                 {category.items.map(skill => {
-                  const IconComponent = (LucideIcons as any)[skill.icon] || LucideIcons.Code;
+                  const IconComponent = (LucideIcons as unknown as Record<string, React.ComponentType<{ size?: number; strokeWidth?: number }>>)[skill.icon] || LucideIcons.Code;
                   const getLevelColor = (level: string) => {
                     if (level === "beginner") return "#555";
                     if (level === "intermediate") return "#ffbd2e";

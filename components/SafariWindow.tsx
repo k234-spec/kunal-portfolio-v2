@@ -4,6 +4,7 @@ import { useState, useEffect, KeyboardEvent } from "react";
 import Image from "next/image";
 import { m } from "framer-motion";
 import Window from "./Window";
+import MacOSIcon from "./MacOSIcon";
 import { useDesktop } from "@/context/DesktopContext";
 import {
   ArrowLeft, ArrowRight, RotateCcw,
@@ -411,7 +412,7 @@ export default function SafariWindow() {
     <Window
       id={id}
       title="Safari"
-      icon={<div className="w-4 h-4 relative"><Image src="/safari.png" alt="Safari" fill className="object-contain" /></div>}
+      icon={<MacOSIcon id="safari" size={16} />}
       defaultPosition={{ x: 80, y: 40 }}
       defaultSize={{ width: 900, height: 600 }}
       onClose={() => closeWindow(id)}

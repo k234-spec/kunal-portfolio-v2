@@ -1,9 +1,9 @@
 "use client";
 
 import { useState, KeyboardEvent } from "react";
-import Image from "next/image";
 import { m, AnimatePresence } from "framer-motion";
 import Window from "./Window";
+import MacOSIcon from "./MacOSIcon";
 import { useDesktop } from "@/context/DesktopContext";
 import { Plus, X, Music, Link, ChevronDown, ChevronUp } from "lucide-react";
 
@@ -121,11 +121,7 @@ export default function SpotifyWindow() {
     <Window
       id={id}
       title="Spotify.app"
-      icon={
-        <div className="w-4 h-4 relative">
-          <Image src="/spotify.png" alt="Spotify" fill className="object-contain" />
-        </div>
-      }
+      icon={<MacOSIcon id="spotify" size={16} />}
       defaultPosition={{ x: 140, y: 60 }}
       defaultSize={{ width: 680, height: 580 }}
       onClose={() => closeWindow(id)}
