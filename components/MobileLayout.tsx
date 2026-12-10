@@ -171,10 +171,11 @@ export default function MobileLayout() {
         <div className="flex flex-col gap-6">
           {projects.map((project) => (
             <div key={project.id} className="bg-surface border border-border rounded-xl overflow-hidden flex flex-col">
-              <div className="h-[180px] bg-surface-2 relative w-full overflow-hidden">
-                <Image src={project.thumbnail} alt={project.title} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" onError={(e) => { (e.target as HTMLImageElement).src = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450"><rect width="800" height="450" fill="%23181818"/></svg>'}} />
-                <div className="absolute top-3 right-3 text-[10px] font-mono px-2 py-1 rounded bg-[#111111]/80 backdrop-blur-md border border-[#2a2a2a]">
-                  {project.status === 'completed' ? <span className="text-[#28ca41]">✓ Completed</span> : <span className="text-[#ffbd2e]">⚡ In Progress</span>}
+              <div className="aspect-[16/10] bg-surface-2 relative w-full overflow-hidden border-b border-border">
+                <Image src={project.thumbnail} alt={`${project.title} live preview`} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover object-top" />
+                <div className="absolute top-3 right-3 inline-flex items-center gap-1.5 text-[10px] font-mono px-2.5 py-1 rounded-full bg-black/75 backdrop-blur-md border border-white/10">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#28c840] animate-pulse" />
+                  <span className="text-[#28c840] uppercase tracking-wider">Live</span>
                 </div>
               </div>
               <div className="p-5 flex-1 flex flex-col">

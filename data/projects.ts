@@ -18,7 +18,7 @@ export const projects: Project[] = [
     stack: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
     githubUrl: "https://github.com/k234-spec/Travel-Tour-Guide",
     demoUrl: "https://travel-tour-guide-ten.vercel.app/",
-    thumbnail: "/thumbnails/project-1.png",
+    thumbnail: "/thumbnails/my-globe-guide.png",
     status: "completed",
   },
   {
@@ -29,7 +29,7 @@ export const projects: Project[] = [
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion"],
     githubUrl: "https://github.com/k234-spec/Talenvia-Consulting",
     demoUrl: "https://tc-v2-main.vercel.app/",
-    thumbnail: "/thumbnails/project-2.png",
+    thumbnail: "/thumbnails/talenvia-consulting.png",
     status: "completed",
   },
   {
@@ -40,7 +40,7 @@ export const projects: Project[] = [
     stack: ["Next.js", "React", "Tailwind CSS", "SEO"],
     githubUrl: "https://github.com/k234-spec/digitalmarketingwithsid.com",
     demoUrl: "https://www.digitalmarketingwithsid.com/",
-    thumbnail: "/thumbnails/project-3.png",
+    thumbnail: "/thumbnails/digital-marketing-with-sid.png",
     status: "completed",
   },
 ];
