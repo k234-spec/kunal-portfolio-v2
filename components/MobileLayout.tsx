@@ -7,21 +7,16 @@ import { useTypingAnimation } from "@/hooks/useTypingAnimation";
 import { skills } from "@/data/skills";
 import { projects } from "@/data/projects";
 import { experience } from "@/data/experience";
+import { certifications } from "@/data/certs";
 import emailjs from '@emailjs/browser';
 import { track } from "@vercel/analytics";
 import * as LucideIcons from "lucide-react";
 
 const phrases = [
-  "Technopreneur",
-  "Software Consultant",
-  "Business Value Builder",
-  "Value-Driven Solutions"
-];
-
-const certs = [
-  { id: "1", name: "Stock Market Certificate", platform: "Spring Pad Institute", date: "2023", verifyUrl: "/stock-market-certificate.jpg", image: "/stock-market-certificate.jpg" },
-  { id: "2", name: "UI/UX Certificate", platform: "Institute", date: "2023", verifyUrl: "/ui-ux-certificate.jpg", image: "/ui-ux-certificate.jpg" },
-  { id: "3", name: "V Prop Trader Certificate", platform: "Prop V Trader", date: "2023", verifyUrl: "/v-prop-trader-certificate.jpg", image: "/v-prop-trader-certificate.jpg" }
+  "ERP Functional Consultant",
+  "Technical Product Lead",
+  "Oracle Agentic AI Associate",
+  "SAP MM & Workflow Automation"
 ];
 
 export default function MobileLayout() {
@@ -72,7 +67,7 @@ export default function MobileLayout() {
     link.click();
   };
 
-  const categories = ["Frontend", "Backend", "Database", "Marketing Tech", "AI & Automation", "Tools", "Tools & Others"];
+  const categories = ["AI & Automation", "ERP & Product", "Frontend", "Backend", "Database", "Marketing Tech", "Tools", "Tools & Others"];
   const groupedSkills = categories.map(cat => ({
     name: cat,
     items: skills.filter(s => s.category === cat || (cat === "Tools & Others" && s.category === "Tools"))
@@ -118,12 +113,12 @@ export default function MobileLayout() {
           <Image src="/profile-photo.jpg" alt="Kunal Mangla" fill sizes="120px" className="object-cover" />
         </div>
         <h1 className="font-syne font-extrabold text-[32px] text-text mb-2">Kunal Mangla</h1>
-        <h2 className="font-mono text-accent tracking-[4px] uppercase text-[11px] mb-4">Technopreneur & Software Consultant</h2>
+        <h2 className="font-mono text-accent tracking-[3px] uppercase text-[11px] mb-4">ERP Functional Consultant &amp; Technical Product Lead</h2>
         <div className="font-mono text-accent text-[14px] h-6 flex items-center justify-center mb-8">
           <span>{displayText}</span><span className="cursor-blink inline-block w-2 ml-1">|</span>
         </div>
         <p className="font-sans text-muted leading-relaxed mb-8 text-[15px]">
-          I am a Technopreneur and Software Consultant dedicated to helping businesses build value through innovative and valuable digital solutions. I specialize in bridging the gap between business needs and technical excellence.
+          Oracle Agentic AI Certified Foundations Associate and ERP Functional Consultant at Kiran Consultants Pvt Ltd. I bridge complex manufacturing and enterprise workflows with scalable MERN architecture and AI automation.
         </p>
         <div className="flex flex-col w-full gap-4">
           <button onClick={() => scrollTo('projects')} className="bg-accent text-[#0a0a0a] font-syne font-bold text-sm px-6 py-4 rounded-lg w-full">View My Work</button>
@@ -247,17 +242,21 @@ export default function MobileLayout() {
       <section id="certs" className="px-6 py-20">
         <h3 className="font-mono text-[11px] text-accent tracking-[4px] uppercase mb-8">{"// CERTIFICATIONS"}</h3>
         <div className="flex flex-col gap-4">
-          {certs.map((cert) => (
-            <div key={cert.id} className="bg-[#111111] border border-[#2a2a2a] rounded-xl shadow-[0_8px_40px_rgba(0,0,0,0.6)] flex flex-col overflow-hidden min-w-[320px] md:min-w-[480px]">
-              <a href={cert.verifyUrl} target="_blank" rel="noopener noreferrer" className="h-32 relative bg-[#181818] w-full border-b border-[#2a2a2a] block">
-                <Image src={cert.image} alt={cert.name} fill className="object-cover" />
-              </a>
+          {certifications.map((cert) => (
+            <div key={cert.id} className="bg-[#111111] border border-[#2a2a2a] rounded-xl shadow-[0_8px_40px_rgba(0,0,0,0.6)] flex flex-col overflow-hidden">
+              {cert.image && (
+                <a href={cert.verifyUrl || cert.image} target="_blank" rel="noopener noreferrer" className="h-32 relative bg-[#181818] w-full border-b border-[#2a2a2a] block">
+                  <Image src={cert.image} alt={cert.name} fill className="object-cover" />
+                </a>
+              )}
               <div className="p-5 flex flex-col flex-1">
                 <h3 className="font-syne font-semibold text-[15px] text-text mb-2">{cert.name}</h3>
                 <p className="font-mono text-[11px] text-accent tracking-[2px] uppercase mb-4">{cert.platform}</p>
                 <div className="mt-auto flex items-center justify-between border-t border-border pt-4">
                   <span className="font-sans text-[12px] text-muted">{cert.date}</span>
-                  <a href={cert.verifyUrl} className="font-sans text-[12px] text-muted flex items-center gap-1">Verify <ExternalLink size={12} /></a>
+                  {cert.verifyUrl && (
+                    <a href={cert.verifyUrl} target="_blank" rel="noopener noreferrer" className="font-sans text-[12px] text-muted flex items-center gap-1">Verify <ExternalLink size={12} /></a>
+                  )}
                 </div>
               </div>
             </div>
@@ -296,8 +295,8 @@ export default function MobileLayout() {
               {status === "error" && (
                 <div className="text-red-400 text-[13px] bg-red-400/10 p-3 rounded-lg border border-red-400/20">
                   Failed to send message. Please try again or email{" "}
-                  <a href="mailto:manglakunal2@gmail.com" className="underline text-white">
-                    manglakunal2@gmail.com
+                  <a href="mailto:kunalmangla447@gmail.com" className="underline text-white">
+                    kunalmangla447@gmail.com
                   </a>
                   .
                 </div>
@@ -316,7 +315,7 @@ export default function MobileLayout() {
           <a href="https://github.com/k234-spec" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="w-10 h-10 bg-[#181818] rounded-lg flex items-center justify-center text-[#888] hover:text-white"><Code size={20} /></a>
           <a href="https://www.linkedin.com/in/kunal-mangla-/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="w-10 h-10 bg-[#181818] rounded-lg flex items-center justify-center text-[#888] hover:text-white"><Briefcase size={20} /></a>
           <a href="https://wa.me/917827169606" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" className="w-10 h-10 bg-[#181818] rounded-lg flex items-center justify-center text-[#888] hover:text-white"><MessageCircle size={20} /></a>
-          <a href="mailto:manglakunal2@gmail.com" aria-label="Email" className="w-10 h-10 bg-[#181818] rounded-lg flex items-center justify-center text-[#888] hover:text-white"><Mail size={20} /></a>
+          <a href="mailto:kunalmangla447@gmail.com" aria-label="Email" className="w-10 h-10 bg-[#181818] rounded-lg flex items-center justify-center text-[#888] hover:text-white"><Mail size={20} /></a>
         </div>
         <p className="font-mono text-[10px] text-[#555] uppercase tracking-[1px]">&copy; {new Date().getFullYear()} Kunal Mangla. All rights reserved.</p>
       </footer>

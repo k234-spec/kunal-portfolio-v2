@@ -1,40 +1,11 @@
 "use client";
 
-import { ExternalLink, Download, Folder } from "lucide-react";
+import { ExternalLink, Folder, Award, BadgeCheck } from "lucide-react";
 import Window from "./Window";
 import MacOSIcon from "./MacOSIcon";
 import { useDesktop } from "@/context/DesktopContext";
+import { certifications } from "@/data/certs";
 import Image from "next/image";
-
-const certs = [
-  {
-    id: "1",
-    name: "Stock Market Certificate",
-    platform: "Spring Pad Institute",
-    date: "2023",
-    verifyUrl: "/stock-market-certificate.jpg",
-    image: "/stock-market-certificate.jpg",
-    downloadPath: "/stock-market-certificate.jpg"
-  },
-  {
-    id: "2",
-    name: "UI/UX Certificate",
-    platform: "Institute",
-    date: "2023",
-    verifyUrl: "/ui-ux-certificate.jpg",
-    image: "/ui-ux-certificate.jpg",
-    downloadPath: "/ui-ux-certificate.jpg"
-  },
-  {
-    id: "3",
-    name: "V Prop Trader Certificate",
-    platform: "Prop V Trader",
-    date: "2023",
-    verifyUrl: "/v-prop-trader-certificate.jpg",
-    image: "/v-prop-trader-certificate.jpg",
-    downloadPath: "/v-prop-trader-certificate.jpg"
-  }
-];
 
 export default function CertsWindow() {
   const { closeWindow, minimizeWindow, focusWindow, activeWindow, openWindows } = useDesktop();
@@ -47,72 +18,77 @@ export default function CertsWindow() {
       id={id}
       title="Certifications"
       icon={<MacOSIcon id="certs" size={16} />}
-      defaultPosition={{ x: 300, y: 180 }}
-      defaultSize={{ width: 720, height: 520 }}
+      defaultPosition={{ x: 240, y: 110 }}
+      defaultSize={{ width: 740, height: 540 }}
       onClose={() => closeWindow(id)}
       onMinimize={() => minimizeWindow(id)}
       onFocus={() => focusWindow(id)}
       zIndex={activeWindow === id ? 50 : 1}
     >
-      <div className="flex flex-col gap-6 h-full overflow-y-auto pr-2">
-        <div className="flex items-center justify-between">
-          <p className="font-mono text-[11px] text-[#555]">
-            {"// professional certifications & achievements"}
-          </p>
-          <div className="flex items-center gap-2 text-[#444] font-mono text-[10px]">
+      <div className="flex flex-col gap-5">
+        <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
+          <div>
+            <p className="font-mono text-[10.5px] text-white/40 uppercase tracking-widest">
+              {"// licenses, certifications & honors"}
+            </p>
+            <h2 className="font-syne font-bold text-[20px] text-text mt-0.5">
+              Certifications &amp; Awards
+            </h2>
+          </div>
+          <div className="flex items-center gap-2 text-white/45 font-mono text-[11px] bg-white/[0.05] px-2.5 py-1 rounded-full">
             <Folder size={12} />
-            Documents / Certs
+            {certifications.length} credentials
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {certs.map((cert) => (
-            <div 
-              key={cert.id} 
-              className="bg-[#111111] border border-[#2a2a2a] rounded-2xl overflow-hidden transition-all duration-300 hover:border-white/20 hover:bg-[#151515] group flex flex-col shadow-xl"
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pb-2">
+          {certifications.map((cert) => (
+            <div
+              key={cert.id}
+              className="bg-white/[0.035] border border-white/[0.08] hover:border-white/20 rounded-xl overflow-hidden transition-colors group flex flex-col"
             >
-              <div className="h-40 relative bg-[#181818] w-full border-b border-[#2a2a2a] overflow-hidden">
-                <Image 
-                  src={cert.image} 
-                  alt={cert.name} 
-                  fill 
-                  className="object-cover group-hover:scale-110 transition-transform duration-700 opacity-60 group-hover:opacity-100" 
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
-                   <p className="text-white text-[12px] font-mono">View full document</p>
+              {cert.image ? (
+                <div className="h-36 relative bg-surface-2 w-full border-b border-white/[0.08] overflow-hidden">
+                  <Image
+                    src={cert.image}
+                    alt={cert.name}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 340px"
+                    className="object-cover group-hover:scale-[1.03] transition-transform duration-500 opacity-85 group-hover:opacity-100"
+                  />
                 </div>
-              </div>
-              
-              <div className="p-5 flex flex-col flex-1">
-                <h3 className="font-syne font-bold text-[16px] text-white mb-2 line-clamp-2 leading-tight">
+              ) : (
+                <div className="h-20 bg-gradient-to-br from-white/[0.06] to-white/[0.015] border-b border-white/[0.08] px-5 flex items-center justify-between">
+                  <div className="w-10 h-10 rounded-xl bg-accent/15 border border-accent/25 flex items-center justify-center text-accent">
+                    {cert.kind === "Honor & Award" ? <Award size={20} /> : <BadgeCheck size={20} />}
+                  </div>
+                  <span className="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/[0.06] text-white/65">
+                    {cert.kind}
+                  </span>
+                </div>
+              )}
+
+              <div className="p-4 flex flex-col flex-1">
+                <h3 className="font-syne font-bold text-[15px] text-text mb-1.5 leading-snug">
                   {cert.name}
                 </h3>
-                <p className="font-mono text-[11px] text-accent/80 tracking-[1px] uppercase mb-4">
+                <p className="font-mono text-[11px] text-accent/85 tracking-wider uppercase mb-3">
                   {cert.platform}
                 </p>
-                
-                <div className="mt-auto flex items-center justify-between border-t border-white/5 pt-4">
-                  <span className="font-mono text-[11px] text-[#555]">
-                    {cert.date}
-                  </span>
-                  <div className="flex items-center gap-3">
-                    <a 
-                      href={cert.downloadPath}
-                      download={`${cert.name}.jpg`}
-                      className="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-white/50 hover:text-white transition-all flex items-center gap-2 text-[12px]"
-                      title="Download Certificate"
-                    >
-                      <Download size={14} />
-                    </a>
-                    <a 
+
+                <div className="mt-auto flex items-center justify-between border-t border-white/[0.08] pt-3">
+                  <span className="font-mono text-[11px] text-white/45">{cert.date}</span>
+                  {cert.verifyUrl && (
+                    <a
                       href={cert.verifyUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="p-2 px-3 rounded-lg bg-accent/10 hover:bg-accent/20 text-accent transition-all flex items-center gap-2 text-[12px] font-medium"
+                      className="inline-flex items-center gap-1.5 text-[12px] font-medium text-white/80 hover:text-accent transition-colors"
                     >
-                      Verify <ExternalLink size={14} />
+                      View Certificate
+                      <ExternalLink size={12} />
                     </a>
-                  </div>
+                  )}
                 </div>
               </div>
             </div>

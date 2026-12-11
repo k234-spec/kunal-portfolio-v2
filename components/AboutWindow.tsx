@@ -8,10 +8,10 @@ import { useTypingAnimation } from "@/hooks/useTypingAnimation";
 import { ArrowUpRight, Download, Mail, Sparkles } from "lucide-react";
 
 const phrases = [
-  "Technopreneur",
-  "Software Consultant",
-  "Business Value Builder",
-  "Value-Driven Solutions",
+  "ERP Functional Consultant",
+  "Technical Product Lead",
+  "Oracle Agentic AI Associate",
+  "SAP MM & Workflow Automation",
 ];
 
 export default function AboutWindow() {
@@ -35,62 +35,63 @@ export default function AboutWindow() {
       title="About Me"
       icon={<MacOSIcon id="about" size={16} />}
       defaultPosition={{ x: 110, y: 72 }}
-      defaultSize={{ width: 620, height: 480 }}
+      defaultSize={{ width: 640, height: 500 }}
       onClose={() => closeWindow(id)}
       onMinimize={() => minimizeWindow(id)}
       onFocus={() => focusWindow(id)}
       zIndex={activeWindow === id ? 50 : 1}
     >
-      <div className="flex flex-col items-center text-center py-3">
-        {/* Availability badge */}
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.05] border border-white/10 text-[11px] font-mono text-white/75 mb-5">
+      <div className="flex flex-col items-center text-center py-2">
+        {/* Certification / Status badge */}
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.05] border border-white/10 text-[11px] font-mono text-white/80 mb-4">
           <span className="w-2 h-2 rounded-full bg-[#28c840] shadow-[0_0_8px_#28c840]" />
-          Available for Product Engineering &amp; Consulting
+          Oracle Agentic AI Certified · SAP MM &amp; S/4HANA
         </div>
 
         {/* Avatar */}
-        <div className="w-[104px] h-[104px] rounded-full overflow-hidden bg-surface-2 mb-5 relative ring-2 ring-white/15 shadow-2xl">
+        <div className="w-[96px] h-[96px] rounded-full overflow-hidden bg-surface-2 mb-4 relative ring-2 ring-white/15 shadow-2xl">
           <Image
             src="/profile-photo.jpg"
             alt="Kunal Mangla"
             fill
-            sizes="104px"
+            sizes="96px"
             className="object-cover"
           />
         </div>
 
-        <h1 className="font-syne font-extrabold text-[30px] text-text tracking-tight leading-none mb-2">
+        <h1 className="font-syne font-extrabold text-[28px] text-text tracking-tight leading-none mb-2">
           Kunal Mangla
         </h1>
 
-        <div className="font-mono text-accent text-[13px] h-5 flex items-center justify-center mb-4">
+        <div className="font-mono text-accent text-[13px] h-5 flex items-center justify-center mb-3.5">
           <span>{displayText}</span>
           <span className="cursor-blink inline-block w-1.5 h-3.5 bg-accent ml-1" />
         </div>
 
-        <p className="font-sans text-muted leading-relaxed mb-6 text-[14.5px] max-w-md">
-          I build high-leverage web applications, marketing automation systems, and AI workflows that
-          turn complex business requirements into crisp, measurable products.
+        <p className="font-sans text-muted leading-relaxed mb-5 text-[13.5px] max-w-lg">
+          ERP Functional Consultant at Kiran Consultants Pvt Ltd and Technical Product Lead at K².
+          I bridge complex manufacturing &amp; enterprise workflows with scalable system architecture,
+          MERN stack engineering, and AI automation tools.
         </p>
 
         {/* Quick stats */}
-        <div className="grid grid-cols-3 gap-3 w-full max-w-md mb-6">
+        <div className="grid grid-cols-3 gap-3 w-full max-w-lg mb-5">
           <div className="rounded-xl bg-white/[0.04] border border-white/[0.08] px-3 py-2.5">
-            <p className="font-mono text-[10px] text-white/40 uppercase tracking-wider">Focus</p>
+            <p className="font-mono text-[10px] text-white/40 uppercase tracking-wider">Domain</p>
             <p className="font-sans font-semibold text-[12.5px] text-white/90 mt-0.5">
-              Full-Stack &amp; AI
+              SAP MM &amp; ERP
             </p>
           </div>
           <div className="rounded-xl bg-white/[0.04] border border-white/[0.08] px-3 py-2.5">
-            <p className="font-mono text-[10px] text-white/40 uppercase tracking-wider">Stack</p>
+            <p className="font-mono text-[10px] text-white/40 uppercase tracking-wider">Build</p>
             <p className="font-sans font-semibold text-[12.5px] text-white/90 mt-0.5">
-              Next.js · n8n
+              MERN · Agentic AI
             </p>
           </div>
           <div className="rounded-xl bg-white/[0.04] border border-white/[0.08] px-3 py-2.5">
             <p className="font-mono text-[10px] text-white/40 uppercase tracking-wider">Base</p>
             <p className="font-sans font-semibold text-[12.5px] text-white/90 mt-0.5">
-              New Delhi, IN
+              Faridabad, IN
             </p>
           </div>
         </div>

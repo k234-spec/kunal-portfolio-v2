@@ -116,7 +116,7 @@ export default function ContactWindow() {
           </a>
 
           <a 
-            href="mailto:manglakunal2@gmail.com" 
+            href="mailto:kunalmangla447@gmail.com" 
             className="bg-[#6b52ff]/10 border border-[#6b52ff]/20 rounded-2xl p-4 flex flex-col justify-between h-[110px] hover:bg-[#6b52ff]/20 hover:border-[#6b52ff]/40 transition-all group"
           >
             <Briefcase size={24} className="text-[#6b52ff] group-hover:text-white transition-colors" />
@@ -193,8 +193,8 @@ export default function ContactWindow() {
                   <AlertCircle size={16} className="shrink-0" />
                   <span>
                     Failed to send message. Please try again or email me directly at{" "}
-                    <a href="mailto:manglakunal2@gmail.com" className="underline text-white">
-                      manglakunal2@gmail.com
+                    <a href="mailto:kunalmangla447@gmail.com" className="underline text-white">
+                      kunalmangla447@gmail.com
                     </a>
                     .
                   </span>

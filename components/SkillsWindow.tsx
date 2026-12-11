@@ -10,11 +10,12 @@ import * as LucideIcons from "lucide-react";
 
 const CATEGORIES = [
   "All",
+  "AI & Automation",
+  "ERP & Product",
   "Frontend",
   "Backend",
   "Database",
   "Marketing Tech",
-  "AI & Automation",
   "Tools",
 ];
 

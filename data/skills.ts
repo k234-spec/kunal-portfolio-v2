@@ -4,120 +4,152 @@ export interface Skill {
   category: string;
   level: "beginner" | "intermediate" | "advanced";
   description: string;
-  icon: string; // Lucide icon name or SVG path identifier
+  icon: string;
 }
 
 export const skills: Skill[] = [
-  { 
-    id: "react", 
-    name: "React.js", 
-    category: "Frontend", 
+  {
+    id: "joule-studio",
+    name: "Joule Studio",
+    category: "AI & Automation",
     level: "advanced",
-    description: "Building dynamic, component-based UIs with hooks and state management.",
-    icon: "Code2"
+    description: "Designing AI-driven enterprise agents and operational workflows with SAP Joule Studio.",
+    icon: "Sparkles",
   },
-  { 
-    id: "nextjs", 
-    name: "Next.js", 
-    category: "Frontend", 
-    level: "intermediate",
-    description: "Server-side rendering, static site generation, and optimized performance.",
-    icon: "Zap"
-  },
-  { 
-    id: "tailwind", 
-    name: "Tailwind CSS", 
-    category: "Frontend", 
+  {
+    id: "generative-ai",
+    name: "Generative AI",
+    category: "AI & Automation",
     level: "advanced",
-    description: "Rapid styling with utility-first CSS for responsive, modern designs.",
-    icon: "Palette"
+    description: "Oracle Agentic AI Certified; integrating LLMs and agentic workflows into business operations.",
+    icon: "Brain",
   },
-  { 
-    id: "html", 
-    name: "HTML/CSS", 
-    category: "Frontend", 
+  {
+    id: "ai-ethics",
+    name: "AI Ethics",
+    category: "AI & Automation",
     level: "advanced",
-    description: "Foundational structure and advanced styling for web accessibility.",
-    icon: "Layout"
+    description: "Responsible AI adoption, governance, and compliance-aware enterprise automation.",
+    icon: "ShieldCheck",
   },
-  { 
-    id: "node", 
-    name: "Node.js", 
-    category: "Backend", 
-    level: "intermediate",
-    description: "Scalable server-side logic and real-time application development.",
-    icon: "Server"
-  },
-  { 
-    id: "express", 
-    name: "Express", 
-    category: "Backend", 
-    level: "intermediate",
-    description: "Lightweight and flexible web framework for building robust APIs.",
-    icon: "Globe"
-  },
-  { 
-    id: "sql", 
-    name: "SQL", 
-    category: "Database", 
-    level: "intermediate",
-    description: "Relational database design, querying, and performance optimization.",
-    icon: "Database"
-  },
-  { 
-    id: "mongo", 
-    name: "MongoDB", 
-    category: "Database", 
-    level: "intermediate",
-    description: "NoSQL document-based data modeling for flexible applications.",
-    icon: "Leaf"
-  },
-  { 
-    id: "hubspot", 
-    name: "HubSpot", 
-    category: "Marketing Tech", 
+  {
+    id: "n8n",
+    name: "n8n",
+    category: "AI & Automation",
     level: "advanced",
-    description: "CRM management, marketing automation, and sales pipeline optimization.",
-    icon: "Target"
+    description: "Advanced low-code workflow automation and cross-system API integration.",
+    icon: "Cpu",
   },
-  { 
-    id: "linkedin", 
-    name: "LinkedIn Automation", 
-    category: "Marketing Tech", 
+  {
+    id: "sap-mm",
+    name: "SAP MM & ERP",
+    category: "ERP & Product",
     level: "advanced",
-    description: "Streamlining lead generation and networking workflows.",
-    icon: "Users"
+    description: "SAP S/4HANA & Material Management, Inventory Control, BOM, and manufacturing ERP workflows.",
+    icon: "Layers",
   },
-  { 
-    id: "n8n", 
-    name: "n8n", 
-    category: "AI & Automation", 
+  {
+    id: "product-mgmt",
+    name: "Technical Product Mgmt",
+    category: "ERP & Product",
     level: "advanced",
-    description: "Advanced low-code workflow automation and system integration.",
-    icon: "Cpu"
+    description: "PRDs, system architecture, API integration mapping, and agile cross-functional execution.",
+    icon: "Briefcase",
   },
-  { 
-    id: "zapier", 
-    name: "Zapier", 
-    category: "AI & Automation", 
+  {
+    id: "react",
+    name: "React.js",
+    category: "Frontend",
+    level: "advanced",
+    description: "Building dynamic, component-based UIs and real-time data visualization dashboards.",
+    icon: "Code2",
+  },
+  {
+    id: "nextjs",
+    name: "Next.js",
+    category: "Frontend",
+    level: "advanced",
+    description: "Server-side rendering, static generation, and high-craft full-stack web applications.",
+    icon: "Zap",
+  },
+  {
+    id: "tailwind",
+    name: "Tailwind CSS",
+    category: "Frontend",
+    level: "advanced",
+    description: "Rapid, responsive utility-first styling with refined typography and design systems.",
+    icon: "Palette",
+  },
+  {
+    id: "html",
+    name: "HTML/CSS",
+    category: "Frontend",
+    level: "advanced",
+    description: "Semantic web structure, accessibility, and modern responsive layouts.",
+    icon: "Layout",
+  },
+  {
+    id: "node",
+    name: "Node.js",
+    category: "Backend",
     level: "intermediate",
-    description: "Connecting apps and automating repetitive tasks with ease.",
-    icon: "Link2"
+    description: "Scalable server-side logic and RESTful API architecture.",
+    icon: "Server",
   },
-  { 
-    id: "git", 
-    name: "Git", 
-    category: "Tools", 
-    level: "advanced",
-    description: "Version control and collaborative development workflows.",
-    icon: "GitBranch"
-  },
-  { 
-    id: "figma", 
-    name: "Figma", 
-    category: "Tools", 
+  {
+    id: "express",
+    name: "Express",
+    category: "Backend",
     level: "intermediate",
-    description: "UI/UX design, prototyping, and design-to-code handoff.",
-    icon: "Figma"
-  }
+    description: "Lightweight backend routing and middleware for MERN stack applications.",
+    icon: "Globe",
+  },
+  {
+    id: "sql",
+    name: "SQL",
+    category: "Database",
+    level: "intermediate",
+    description: "Relational database design, querying, and enterprise reporting.",
+    icon: "Database",
+  },
+  {
+    id: "mongo",
+    name: "MongoDB",
+    category: "Database",
+    level: "intermediate",
+    description: "NoSQL document data modeling for flexible full-stack applications.",
+    icon: "Leaf",
+  },
+  {
+    id: "hubspot",
+    name: "HubSpot",
+    category: "Marketing Tech",
+    level: "advanced",
+    description: "CRM management, marketing automation, and B2B pipeline optimization.",
+    icon: "Target",
+  },
+  {
+    id: "linkedin",
+    name: "LinkedIn Automation",
+    category: "Marketing Tech",
+    level: "advanced",
+    description: "Streamlining B2B lead generation and outreach workflows.",
+    icon: "Users",
+  },
+  {
+    id: "git",
+    name: "Git & GitHub",
+    category: "Tools",
+    level: "advanced",
+    description: "Version control, branching, and collaborative engineering workflows.",
+    icon: "GitBranch",
+  },
+  {
+    id: "figma",
+    name: "Figma",
+    category: "Tools",
+    level: "intermediate",
+    description: "UI/UX design, wireframing, and design-to-code handoff.",
+    icon: "Figma",
+  },
 ];
