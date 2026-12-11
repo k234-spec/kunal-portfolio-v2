@@ -190,8 +190,14 @@ export default function ContactWindow() {
 
               {status === "error" && (
                 <div className="flex items-center gap-2 text-red-400 text-[13px] bg-red-400/10 p-3 rounded-lg border border-red-400/20">
-                  <AlertCircle size={16} />
-                  <span>Failed to send message. Please try again or email me directly.</span>
+                  <AlertCircle size={16} className="shrink-0" />
+                  <span>
+                    Failed to send message. Please try again or email me directly at{" "}
+                    <a href="mailto:manglakunal2@gmail.com" className="underline text-white">
+                      manglakunal2@gmail.com
+                    </a>
+                    .
+                  </span>
                 </div>
               )}
 

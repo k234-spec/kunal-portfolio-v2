@@ -33,12 +33,21 @@ export default function MobileLayout() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    const serviceId = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID;
+    const templateId = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID;
+    const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
+
+    if (!serviceId || !templateId || !publicKey) {
+      setStatus("error");
+      return;
+    }
+
     setStatus("loading");
     try {
       track('contact_form_submit');
       await emailjs.send(
-        process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID!,
-        process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID!,
+        serviceId,
+        templateId,
         { 
           from_name: formState.name, 
           from_email: formState.email, 
@@ -46,7 +55,7 @@ export default function MobileLayout() {
           message: formState.message,
           to_name: "Kunal Mangla"
         },
-        process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY!
+        publicKey
       );
       setStatus("success");
       setFormState({ name: "", email: "", subject: "", message: "" });
@@ -284,6 +293,15 @@ export default function MobileLayout() {
                 <label className="font-mono text-[10px] text-[#888] tracking-[2px] uppercase">Message</label>
                 <textarea required name="message" value={formState.message} onChange={(e) => setFormState({...formState, message: e.target.value})} className="bg-[#181818] border border-[#2a2a2a] rounded-lg px-4 py-3 text-[14px] text-text outline-none focus:border-accent min-h-[100px]" />
               </div>
+              {status === "error" && (
+                <div className="text-red-400 text-[13px] bg-red-400/10 p-3 rounded-lg border border-red-400/20">
+                  Failed to send message. Please try again or email{" "}
+                  <a href="mailto:manglakunal2@gmail.com" className="underline text-white">
+                    manglakunal2@gmail.com
+                  </a>
+                  .
+                </div>
+              )}
               <button disabled={status === "loading"} type="submit" className="bg-accent text-bg font-syne font-bold text-[14px] uppercase tracking-wide rounded-lg py-4 w-full mt-2 disabled:opacity-50">
                 {status === "loading" ? "Sending..." : "Send Message"}
               </button>
@@ -295,10 +313,10 @@ export default function MobileLayout() {
       {/* Footer */}
       <footer className="px-6 py-10 bg-bg text-center flex flex-col items-center">
         <div className="flex gap-4 mb-6">
-          <a href="#" className="w-10 h-10 bg-[#181818] rounded-lg flex items-center justify-center text-[#888]"><Code size={20} /></a>
-          <a href="#" className="w-10 h-10 bg-[#181818] rounded-lg flex items-center justify-center text-[#888]"><Briefcase size={20} /></a>
-          <a href="#" className="w-10 h-10 bg-[#181818] rounded-lg flex items-center justify-center text-[#888]"><MessageCircle size={20} /></a>
-          <a href="mailto:contact@example.com" className="w-10 h-10 bg-[#181818] rounded-lg flex items-center justify-center text-[#888]"><Mail size={20} /></a>
+          <a href="https://github.com/k234-spec" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="w-10 h-10 bg-[#181818] rounded-lg flex items-center justify-center text-[#888] hover:text-white"><Code size={20} /></a>
+          <a href="https://www.linkedin.com/in/kunal-mangla-/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="w-10 h-10 bg-[#181818] rounded-lg flex items-center justify-center text-[#888] hover:text-white"><Briefcase size={20} /></a>
+          <a href="https://wa.me/917827169606" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" className="w-10 h-10 bg-[#181818] rounded-lg flex items-center justify-center text-[#888] hover:text-white"><MessageCircle size={20} /></a>
+          <a href="mailto:manglakunal2@gmail.com" aria-label="Email" className="w-10 h-10 bg-[#181818] rounded-lg flex items-center justify-center text-[#888] hover:text-white"><Mail size={20} /></a>
         </div>
         <p className="font-mono text-[10px] text-[#555] uppercase tracking-[1px]">&copy; {new Date().getFullYear()} Kunal Mangla. All rights reserved.</p>
       </footer>
