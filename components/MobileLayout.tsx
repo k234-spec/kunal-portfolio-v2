@@ -245,8 +245,8 @@ export default function MobileLayout() {
           {certifications.map((cert) => (
             <div key={cert.id} className="bg-[#111111] border border-[#2a2a2a] rounded-xl shadow-[0_8px_40px_rgba(0,0,0,0.6)] flex flex-col overflow-hidden">
               {cert.image && (
-                <a href={cert.verifyUrl || cert.image} target="_blank" rel="noopener noreferrer" className="h-32 relative bg-[#181818] w-full border-b border-[#2a2a2a] block">
-                  <Image src={cert.image} alt={cert.name} fill className="object-cover" />
+                <a href={cert.verifyUrl || cert.image} target="_blank" rel="noopener noreferrer" className={`h-40 relative w-full border-b border-[#2a2a2a] block ${cert.isBadge ? "bg-white/[0.04]" : "bg-[#181818]"}`}>
+                  <Image src={cert.image} alt={cert.name} fill className={cert.isBadge ? "object-contain p-3" : "object-cover object-top"} />
                 </a>
               )}
               <div className="p-5 flex flex-col flex-1">
