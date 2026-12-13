@@ -60,6 +60,16 @@ export const certifications: Certification[] = [
     image: "/certs/accenture-developer.png",
   },
   {
+    id: "aws-ml-art-of-possible",
+    name: "Introduction to Machine Learning: Art of the Possible",
+    platform: "AWS Training & Certification",
+    date: "Apr 2021",
+    kind: "Certification",
+    verifyUrl: "/certs/aws-ml-art-of-possible.jpg",
+    image: "/certs/aws-ml-art-of-possible.jpg",
+    isBadge: true,
+  },
+  {
     id: "careerflow-cert",
     name: "Careerflow.ai Verified Certificate",
     platform: "Careerflow.ai",
